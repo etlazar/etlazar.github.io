@@ -38,8 +38,8 @@
       <p class="project-hero-sub">
         A MATLAB model that uses 1D isentropic flow relations to predict gas properties along a cold spray nozzle and the velocity at which powder particles hit the substrate.
       </p>
-      <div class="project-cover">
-        <span>Cold Spray Model</span>
+      <div class="project-cover project-cover-diagram">
+        <img src="images/cold-spray-model/nozzle-geometry.png" alt="Nozzle geometry used in the model: inlet, converging section, throat, diverging section, and standoff distance to the substrate">
       </div>
     </div>
   </header>
@@ -75,6 +75,36 @@
       </aside>
 
       <div class="project-content">
+        <h3>Overview</h3>
+        <p>
+          In cold spray, powder particles are accelerated through a converging-diverging nozzle by a supersonic gas and bond to the substrate on impact. Whether a particle sticks depends mostly on how fast it is moving when it hits. I built a MATLAB model that marches along the nozzle, solves for the gas flow at each position, and integrates the particle's velocity and temperature from the inlet all the way to the substrate.
+        </p>
+
+        <h3>How the model works</h3>
+        <ul>
+          <li><strong>Nozzle geometry.</strong> The nozzle is defined by its inlet, converging, throat, and diverging lengths and diameters, plus the standoff distance to the substrate.</li>
+          <li><strong>Mach number.</strong> At each position the area ratio sets the Mach number, which I solve with MATLAB's <code>fzero</code>. The solver is bracketed as subsonic or supersonic, M = 1 is forced at the throat, and the previous position's answer seeds the next guess.</li>
+          <li><strong>Gas properties.</strong> Temperature, pressure, and velocity come from isentropic relations starting at the process stagnation conditions. Density comes from the ideal gas law and viscosity from Sutherland's law.</li>
+          <li><strong>Particle velocity.</strong> Newton's second law with aerodynamic drag, rewritten in terms of axial position, gives a nonlinear first-order ODE with no closed-form solution. I integrate it with fourth-order Runge-Kutta (RK4) at a 0.001&nbsp;mm step, interpolating gas properties at the midpoints.</li>
+          <li><strong>Particle temperature.</strong> An energy balance between gas and particle, using a convective heat transfer coefficient and a curve fit for nitrogen's thermal conductivity, is also solved with RK4.</li>
+          <li><strong>Bow shock.</strong> The supersonic jet forms a bow shock just ahead of the substrate. The model estimates the shock's standoff from the exit Mach number and diameter, applies the normal-shock Mach relation, and then decays the gas Mach number linearly to zero at the wall.</li>
+        </ul>
+
+        <div class="figure-grid cols-2">
+          <figure>
+            <div class="figure-frame">
+              <img src="images/cold-spray-model/mach-bow-shock.png" alt="Gas Mach number versus axial position, reaching about Mach 2.9 at the nozzle exit and dropping sharply at the bow shock near the substrate">
+            </div>
+            <figcaption><strong>Mach number</strong>Choked at the throat, about Mach 2.9 at the exit, then the bow shock at the substrate</figcaption>
+          </figure>
+          <figure>
+            <div class="figure-frame">
+              <img src="images/cold-spray-model/velocity-bow-shock.png" alt="Velocity versus axial position, rising steeply after the throat to about 615 m/s near the substrate">
+            </div>
+            <figcaption><strong>Velocity</strong>Accelerating through the diverging section to about 615&nbsp;m/s, with a small drop across the shock layer</figcaption>
+          </figure>
+        </div>
+
         <h3>What I did</h3>
         <ul>
           <li>Reviewed current literature on numerical modeling techniques for cold spray to set the modeling approach and key assumptions.</li>

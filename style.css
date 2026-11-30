@@ -560,6 +560,9 @@ main { display: block; padding-bottom: var(--section-space); }
   overflow: hidden;
 }
 .project-cover img { width: 100%; height: 100%; object-fit: cover; }
+/* Wide diagrams (e.g. OpenRocket): show the whole image, uncropped */
+.project-cover-diagram { height: auto; }
+.project-cover-diagram img { height: auto; }
 
 .project-body { padding-top: var(--gap); }
 .project-body .container {
@@ -608,6 +611,7 @@ main { display: block; padding-bottom: var(--section-space); }
 .project-content h3:first-child { margin-top: 0; }
 .project-content p { font-size: 1.05rem; margin-bottom: 1rem; }
 .project-content li { font-size: 1.05rem; }
+.project-content code { font-family: var(--font-mono); font-size: 0.9em; color: var(--text); }
 
 /* Figures */
 .project-content figure { margin: 0; display: flex; flex-direction: column; }
